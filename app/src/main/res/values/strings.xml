@@ -897,5 +897,7 @@ You only need to do this once, until the next time you select a new location for
     <string name="about_handle_copied">Handle copied</string>
     <string name="about_email_copied">Email copied</string>
     <string name="about_logs_missing">No log file yet</string>
+    <string name="unrar_license_title">UnRAR license (RAR support)</string>
+    <string name="unrar_license_text">RAR archives are read with the junrar library, which is under the UnRAR license. It may be used in any software to handle RAR archives free of charge, but the code may not be used to develop a RAR-compatible archiver. Mero Files only unpacks RAR archives.</string>
 </resources>
 

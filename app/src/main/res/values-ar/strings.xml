@@ -676,5 +676,7 @@
     <string name="about_handle_copied">تم نسخ المعرّف</string>
     <string name="about_email_copied">تم نسخ البريد الإلكتروني</string>
     <string name="about_logs_missing">لا يوجد ملف سجلات بعد</string>
+    <string name="unrar_license_title">رخصة UnRAR (دعم RAR)</string>
+    <string name="unrar_license_text">تُقرأ أرشيفات RAR بمكتبة junrar الخاضعة لرخصة UnRAR. يجوز استخدامها في أي برنامج للتعامل مع أرشيفات RAR مجانًا، لكن لا يجوز استخدام الشيفرة لتطوير برنامج أرشفة متوافق مع RAR. ملفات ميرو تفكّ أرشيفات RAR فقط.</string>
 </resources>
 

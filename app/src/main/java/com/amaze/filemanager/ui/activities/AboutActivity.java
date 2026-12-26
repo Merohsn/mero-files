@@ -147,6 +147,8 @@ public class AboutActivity extends ThemedActivity implements View.OnClickListene
             .withAboutDescription(getString(R.string.about_amaze))
             .withAboutSpecial1(getString(R.string.license))
             .withAboutSpecial1Description(getString(R.string.amaze_license))
+            .withAboutSpecial2(getString(R.string.unrar_license_title))
+            .withAboutSpecial2Description(getString(R.string.unrar_license_text))
             .withLicenseShown(true);
 
     switch (getAppTheme()) {
