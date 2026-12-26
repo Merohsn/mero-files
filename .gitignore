@@ -333,4 +333,5 @@ captures
 signing.properties
 
 # kotlin sessions
-.kotlin/
+.kotlin/mero-release.p12
+signing.properties
