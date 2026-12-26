@@ -109,11 +109,14 @@ public class ThemedActivity extends PreferenceActivity {
     }
 
     if (SDK_INT >= 21) {
-      ActivityManager.TaskDescription taskDescription =
-          new ActivityManager.TaskDescription(
-              getString(R.string.appbar_name),
-              ((BitmapDrawable) ContextCompat.getDrawable(this, R.mipmap.ic_launcher)).getBitmap(),
-              getPrimary());
+      // An adaptive icon is an AdaptiveIconDrawable, not a BitmapDrawable, so casting it here threw
+      // ClassCastException in onCreate of every activity and the app never opened.
+      final android.graphics.Bitmap taskIcon = toBitmap(getDrawable(R.mipmap.ic_launcher));
+      final ActivityManager.TaskDescription taskDescription =
+          taskIcon == null
+              ? new ActivityManager.TaskDescription(getString(R.string.appbar_name))
+              : new ActivityManager.TaskDescription(
+                  getString(R.string.appbar_name), taskIcon, getPrimary());
       setTaskDescription(taskDescription);
     }
 
@@ -208,6 +211,24 @@ public class ThemedActivity extends PreferenceActivity {
   @Nullable
   private Toolbar getToolbar() {
     return findViewById(R.id.toolbar);
+  }
+
+  /** Any drawable, including an adaptive icon, as a bitmap for the recents thumbnail. */
+  private android.graphics.Bitmap toBitmap(android.graphics.drawable.Drawable drawable) {
+    if (drawable == null) {
+      return null;
+    }
+    if (drawable instanceof BitmapDrawable) {
+      return ((BitmapDrawable) drawable).getBitmap();
+    }
+    final int width = Math.max(1, drawable.getIntrinsicWidth());
+    final int height = Math.max(1, drawable.getIntrinsicHeight());
+    final android.graphics.Bitmap bitmap =
+        android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888);
+    final android.graphics.Canvas canvas = new android.graphics.Canvas(bitmap);
+    drawable.setBounds(0, 0, width, height);
+    drawable.draw(canvas);
+    return bitmap;
   }
 
   void setTheme() {
