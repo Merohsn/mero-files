@@ -331,3 +331,5 @@ captures
 
 # sign config
 signing.properties
+mero-release.p12
+signing.properties

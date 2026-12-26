@@ -28,6 +28,9 @@ import androidx.preference.Preference
 import com.amaze.filemanager.R
 import com.amaze.filemanager.ui.activities.AboutActivity
 import com.amaze.filemanager.utils.Utils
+import com.afollestad.materialdialogs.MaterialDialog
+import com.amaze.filemanager.crashreport.CrashReportStore
+import com.amaze.filemanager.filesystem.files.FileUtils
 
 class PrefsFragment : BasePrefsFragment() {
     override val title = R.string.setting
@@ -72,6 +75,32 @@ class PrefsFragment : BasePrefsFragment() {
             Preference.OnPreferenceClickListener {
                 startActivity(Intent(activity, AboutActivity::class.java))
                 false
+            }
+
+        findPreference<Preference>("crashreport")?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                val report = CrashReportStore.readLastReport(requireContext())
+                if (report.isNullOrBlank()) {
+                    Toast.makeText(requireContext(), R.string.crash_report_none, Toast.LENGTH_SHORT)
+                        .show()
+                } else {
+                    MaterialDialog.Builder(requireContext())
+                        .title(R.string.crash_report_title)
+                        .content(report)
+                        .positiveText(R.string.copy)
+                        .onPositive { _, _ ->
+                            FileUtils.copyToClipboard(requireContext(), report)
+                            Toast.makeText(
+                                    requireContext(),
+                                    R.string.crash_report_copied,
+                                    Toast.LENGTH_SHORT,
+                                )
+                                .show()
+                        }
+                        .negativeText(android.R.string.cancel)
+                        .show()
+                }
+                true
             }
 
         findPreference<Preference>("feedback")

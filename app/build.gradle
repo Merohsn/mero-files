@@ -16,11 +16,11 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.amaze.filemanager"
+        applicationId "app.mero.explorer"
         minSdkVersion libs.versions.minSdk.get().toInteger()
         targetSdkVersion libs.versions.targetSdk.get().toInteger()
-        versionCode 122
-        versionName "3.11"
+        versionCode 4
+        versionName "1.0.3"
         multiDexEnabled true
 
         vectorDrawables.useSupportLibrary = true

@@ -118,6 +118,9 @@ public class AppConfig extends GlideApplication {
   protected void attachBaseContext(Context base) {
     super.attachBaseContext(base);
     initACRA();
+    // Installed here, the earliest point the app runs, so a crash before any screen exists still
+    // leaves a report behind for Settings to show.
+    com.amaze.filemanager.crashreport.CrashReportStore.install(this);
   }
 
   @Override
