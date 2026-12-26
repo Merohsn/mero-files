@@ -130,4 +130,6 @@
 
     <color name="navy_blue_alt">#262a3e</color>
 
+    <!-- sampled from the edge of his icon artwork, so the adaptive background is his own colour -->
+    <color name="ic_launcher_background">#F1F4F8</color>
 </resources>
