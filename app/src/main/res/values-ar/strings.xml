@@ -665,5 +665,16 @@
     <string name="select_by_date">Select by date</string>
     <string name="select_similar">Select similar</string>
     <string name="user_apps">Third Party Apps</string>
+    <string name="about_mero_files">حول ملفات ميرو</string>
+    <string name="about_version_format">الإصدار %1$s (%2$d)</string>
+    <string name="about_developer_label">المطوّر</string>
+    <string name="about_email_label">البريد الإلكتروني</string>
+    <string name="about_handle_label">المعرّف</string>
+    <string name="about_credit_value">مبني على Amaze File Manager، رخصة GPL-3.0</string>
+    <string name="about_licenses_value">المكتبات مفتوحة المصدر</string>
+    <string name="about_logs_value">مشاركة سجلات التطبيق</string>
+    <string name="about_handle_copied">تم نسخ المعرّف</string>
+    <string name="about_email_copied">تم نسخ البريد الإلكتروني</string>
+    <string name="about_logs_missing">لا يوجد ملف سجلات بعد</string>
 </resources>
 

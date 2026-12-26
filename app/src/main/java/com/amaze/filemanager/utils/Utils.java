@@ -96,8 +96,8 @@ public class Utils {
   private static final String URL_TELEGRAM = "https://t.me/AmazeFileManager";
   private static final String URL_INSTGRAM = "https://www.instagram.com/teamamaze.xyz/";
 
-  public static final String EMAIL_NOREPLY_REPORTS = "no-reply@teamamaze.xyz";
-  public static final String EMAIL_SUPPORT = "support@teamamaze.xyz";
+  public static final String EMAIL_NOREPLY_REPORTS = "amrhassan23@yahoo.com";
+  public static final String EMAIL_SUPPORT = "amrhassan23@yahoo.com";
 
   private static final Logger log = LoggerFactory.getLogger(Utils.class);
   private static boolean isToastShowing = false;

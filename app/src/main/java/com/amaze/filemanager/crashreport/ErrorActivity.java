@@ -103,7 +103,7 @@ public class ErrorActivity extends ThemedActivity {
   public static final String ERROR_UNKNOWN = "Unknown";
 
   public static final String ERROR_GITHUB_ISSUE_URL =
-      "https://github.com/TeamAmaze/AmazeFileManager/issues";
+      "https://github.com/Merohsn/mero-files/issues";
 
   private String[] errorList;
   private ErrorInfo errorInfo;
@@ -216,6 +216,8 @@ public class ErrorActivity extends ThemedActivity {
 
     reportEmailButton.setOnClickListener((View v) -> sendReportEmail());
 
+    // Mero Files reports come back to him in the app chat, so there is no Telegram group to open.
+    reportTelegramButton.setVisibility(View.GONE);
     reportTelegramButton.setOnClickListener(
         (View v) -> {
           FileUtils.copyToClipboard(this, buildMarkdown());

@@ -131,14 +131,24 @@ public class ThemedActivity extends PreferenceActivity {
 
     registerPowerModeReceiver();
 
-    // setting window background color instead of each item, in order to reduce pixel overdraw
+    // Setting the window background here rather than on every item keeps overdraw down, and it is
+    // also the one place where every screen's surface can be tinted from the chosen accent.
+    final int baseColor;
+    final float accentShare;
     if (getAppTheme().equals(AppTheme.LIGHT)) {
-      getWindow().setBackgroundDrawableResource(android.R.color.white);
+      baseColor = android.graphics.Color.WHITE;
+      accentShare = 0.08f;
     } else if (getAppTheme().equals(AppTheme.BLACK)) {
-      getWindow().setBackgroundDrawableResource(android.R.color.black);
+      baseColor = android.graphics.Color.BLACK;
+      accentShare = 0.20f;
     } else {
-      getWindow().setBackgroundDrawableResource(R.color.holo_dark_background);
+      baseColor = androidx.core.content.ContextCompat.getColor(this, R.color.holo_dark_background);
+      accentShare = 0.14f;
     }
+    final int surface =
+        androidx.core.graphics.ColorUtils.blendARGB(baseColor, getPrimary(), accentShare);
+    getWindow()
+        .setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(surface));
 
     // checking if theme should be set light/dark or automatic
     int colorPickerPref =
